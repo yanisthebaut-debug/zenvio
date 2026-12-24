@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENVIO — Men's Fashion</title>
+<style>
+:root{--bg:#090909;--panel:#171717;--purple:#7417d5;--purple2:#9b4dff;--white:#f7f7f7;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.top{display:flex;justify-content:center;gap:26px;padding:11px 16px;border-bottom:1px solid #333;color:#ddd;font-size:13px;flex-wrap:wrap}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 4%;gap:20px;border-bottom:1px solid #333;position:sticky;top:0;background:#090909ed;z-index:5}
+.logo{font-size:38px;font-weight:900;letter-spacing:2px}.logo small{display:block;font-size:10px;letter-spacing:5px;text-align:center}
+nav{display:flex;gap:24px;font-weight:700}nav a:hover{color:#bd85ff}
+.search{background:#111;border:1px solid #666;border-radius:30px;padding:11px 15px;color:white;width:220px}
+.cartbtn,.primary{background:var(--purple);color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:700}
+.hero{min-height:320px;padding:48px 6%;display:flex;align-items:center;justify-content:space-between;gap:30px;background:linear-gradient(90deg,#080808 0%,#111 50%,#242024 100%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:5%;top:-90px;width:360px;height:500px;background:radial-gradient(ellipse,#383238 0%,#111 65%,transparent 70%);opacity:.8}
+.hero-copy{position:relative;z-index:1;max-width:620px}.hero h1{font-size:clamp(54px,8vw,100px);line-height:.9;margin:0;font-weight:950;letter-spacing:-4px;font-style:italic}.tag{letter-spacing:7px;font-size:clamp(14px,2vw,22px);font-weight:800;margin:20px 0 25px}
+.hero-note{position:relative;z-index:1;border-left:1px solid #777;padding:15px 25px;line-height:2;font-weight:700}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:20px 3%}
+.cat{background:#1b1b1b;border:1px solid #292929;border-radius:12px;padding:16px 8px;text-align:center;font-weight:700;font-size:14px}
+main{padding:10px 3% 60px}.section-title{font-size:32px;margin:12px 0 22px}.section-title:after{content:"";display:block;width:120px;height:3px;background:var(--purple);margin-top:7px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:#f7f7f7;color:#111;border-radius:12px;overflow:hidden}
+.product-art{height:245px;background:linear-gradient(135deg,#eee,#d8d8dc);display:flex;align-items:center;justify-content:center;position:relative;padding:15px}
+.zip{width:125px;height:205px;background:linear-gradient(90deg,#34106e,#6b35a9,#371071);border-radius:23px 23px 10px 10px;position:relative;box-shadow:inset -13px 0 18px #21084c66,0 12px 22px #0003}
+.zip:before{content:"";position:absolute;left:60px;top:0;height:100%;width:4px;background:#d8d0e7}
+.zip:after{content:"UA";position:absolute;right:16px;top:35px;color:white;font-size:13px;font-weight:900;font-style:italic}
+.zip .collar{position:absolute;top:-3px;left:42px;width:44px;height:34px;background:#35106b;border:3px solid #210743;border-radius:8px 8px 4px 4px}
+.pill{position:absolute;top:12px;left:12px;background:var(--purple);color:white;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.cardbody{padding:14px}.card h3{margin:0 0 8px;font-size:18px}.price{font-size:24px;color:#6814b8;font-weight:900;margin:6px 0}.meta{font-size:13px;color:#444;line-height:1.7}.add{width:100%;margin-top:12px;background:#50109b;color:white;border:0;border-radius:9px;padding:12px;font-weight:800}
+.empty{background:#171717;border:1px dashed #555;border-radius:12px;padding:30px;text-align:center;color:#bbb}
+footer{padding:30px 4%;border-top:1px solid #333;color:#aaa;text-align:center;font-size:13px}
+.drawer{position:fixed;inset:0;background:#0009;display:none;z-index:10}.drawer.open{display:block}.cartpanel{position:absolute;right:0;top:0;height:100%;width:min(420px,100%);background:#121212;padding:24px;overflow:auto;box-shadow:-10px 0 30px #0008}
+.carthead{display:flex;justify-content:space-between;align-items:center}.close{background:none;color:white;border:0;font-size:28px}.cartline{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid #333}.qty button{background:#333;color:white;border:0;border-radius:5px;padding:5px 9px;margin:0 4px}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:24px 0}
+.note{font-size:12px;color:#aaa;line-height:1.5}
+@media(max-width:850px){header{flex-wrap:wrap}.logo{font-size:30px}nav{order:3;width:100%;justify-content:center;gap:14px;font-size:13px}.search{width:170px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-note{display:none}}
+@media(max-width:480px){.top{gap:10px;font-size:11px}.hero{min-height:260px;padding:35px 7%}.hero h1{font-size:58px}.tag{letter-spacing:3px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr 1fr;gap:10px}.product-art{height:185px}.zip{transform:scale(.8)}.card h3{font-size:15px}.price{font-size:20px}.cardbody{padding:10px}.search{width:100%;order:4}}
+</style>
+</head>
+<body>
+<div class="top"><span>🚚 Livraison à définir</span><span>◆ Paiement sécurisé à configurer</span><span>↩ Retours selon les conditions de vente</span></div>
+<header>
+ <a class="logo" href="#">ZENVIO<small>MEN'S FASHION</small></a>
+ <nav><a href="#accueil">Accueil</a><a href="#boutique">Boutique</a><a href="#nouveautes">Nouveautés</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav>
+ <input class="search" id="search" placeholder="Rechercher un produit…" aria-label="Rechercher un produit">
+ <button class="cartbtn" onclick="openCart()">🛒 Panier (<span id="count">0</span>)</button>
+</header>
+<section class="hero" id="accueil">
+ <div class="hero-copy"><h1>ZENVIO</h1><div class="tag">LE STYLE À TA FAÇON.</div><a class="primary" href="#boutique">Découvrir la boutique →</a></div>
+ <div class="hero-note">VÊTEMENTS POUR HOMMES<br>CHAUSSURES & ACCESSOIRES<br>TON STYLE, TES ENVIES.</div>
+</section>
+<section class="categories" aria-label="Catégories">
+ <div class="cat">👕 T-shirts & polos</div><div class="cat">🧥 Sweats & pulls</div><div class="cat">👖 Pantalons & jeans</div><div class="cat">🧥 Vestes & manteaux</div><div class="cat">👟 Baskets & chaussures</div><div class="cat">🧢 Accessoires</div>
+</section>
+<main id="boutique">
+ <h2 class="section-title" id="nouveautes">Nouveautés</h2>
+ <div class="products" id="products">
+  <article class="card" data-name="Zip Under Armour violet">
+   <div class="product-art"><span class="pill">Nouveau</span><div class="zip"><div class="collar"></div></div></div>
+   <div class="cardbody"><h3>Zip Under Armour violet</h3><div class="price">40,00 €</div><div class="meta">Taille : S<br>Couleur : Violet<br>Marque : Under Armour</div><button class="add" onclick="addToCart('Zip Under Armour violet',40)">Ajouter au panier</button></div>
+  </article>
+ </div>
+ <p class="note">La représentation du zip est une illustration provisoire, pas la photo réelle de l'article. Les autres produits seront ajoutés quand tu m'auras donné leurs informations.</p>
+ <section id="apropos" style="margin-top:42px"><h2 class="section-title">À propos de ZENVIO</h2><p style="color:#ccc;max-width:650px;line-height:1.7">ZENVIO est une boutique indépendante de mode masculine. Vêtements, chaussures et accessoires : découvre une sélection pour affirmer ton style.</p></section>
+ <section id="contact" style="margin-top:35px"><h2 class="section-title">Contact</h2><p style="color:#ccc">Les coordonnées de contact seront ajoutées avant la mise en ligne.</p></section>
+</main>
+<footer>© ZENVIO — Men's Fashion · Boutique en préparation</footer>
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeCart()"><div class="cartpanel">
+ <div class="carthead"><h2>Ton panier</h2><button class="close" onclick="closeCart()">×</button></div>
+ <div id="cartitems"><p style="color:#aaa">Ton panier est vide.</p></div>
+ <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+ <button class="primary" style="width:100%" onclick="alert('Le paiement en ligne sera activé après configuration de ton compte marchand et des conditions de vente.')">Continuer vers le paiement</button>
+ <p class="note">Démo : aucun paiement ni aucune commande réelle n'est effectué pour le moment.</p>
+</div></div>
+<script>
+let cart=[];
+const euro=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+function addToCart(name,price){let item=cart.find(x=>x.name===name);if(item)item.qty++;else cart.push({name,price,qty:1});renderCart();openCart()}
+function renderCart(){document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0);let el=document.getElementById('cartitems');if(!cart.length){el.innerHTML='<p style="color:#aaa">Ton panier est vide.</p>'}else{el.innerHTML=cart.map((x,i)=>`<div class="cartline"><div><b>${x.name}</b><br><span style="color:#aaa">${euro(x.price)} × ${x.qty}</span></div><div class="qty"><button onclick="changeQty(${i},-1)">−</button>${x.qty}<button onclick="changeQty(${i},1)">+</button></div></div>`).join('')}document.getElementById('total').textContent=euro(cart.reduce((s,x)=>s+x.price*x.qty,0))}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart()}
+function openCart(){document.getElementById('drawer').classList.add('open')}
+function closeCart(){document.getElementById('drawer').classList.remove('open')}
+document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.toLowerCase().includes(q)?'':'none')});
+renderCart();
+</script>
+</body></html>
