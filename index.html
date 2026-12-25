@@ -23,7 +23,7 @@ nav{display:flex;gap:24px;font-weight:700}nav a:hover{color:#bd85ff}
 main{padding:10px 3% 60px}.section-title{font-size:32px;margin:12px 0 22px}.section-title:after{content:"";display:block;width:120px;height:3px;background:var(--purple);margin-top:7px}
 .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .card{background:#f7f7f7;color:#111;border-radius:12px;overflow:hidden}
-.product-art{height:245px;background:linear-gradient(135deg,#eee,#d8d8dc);display:flex;align-items:center;justify-content:center;position:relative;padding:15px}
+.product-art{height:245px;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;padding:10px}.product-photo{width:100%;height:100%;object-fit:contain;display:block}
 .zip{width:125px;height:205px;background:linear-gradient(90deg,#34106e,#6b35a9,#371071);border-radius:23px 23px 10px 10px;position:relative;box-shadow:inset -13px 0 18px #21084c66,0 12px 22px #0003}
 .zip:before{content:"";position:absolute;left:60px;top:0;height:100%;width:4px;background:#d8d0e7}
 .zip:after{content:"UA";position:absolute;right:16px;top:35px;color:white;font-size:13px;font-weight:900;font-style:italic}
@@ -58,11 +58,11 @@ footer{padding:30px 4%;border-top:1px solid #333;color:#aaa;text-align:center;fo
  <h2 class="section-title" id="nouveautes">Nouveautés</h2>
  <div class="products" id="products">
   <article class="card" data-name="Zip Under Armour violet">
-   <div class="product-art"><span class="pill">Nouveau</span><div class="zip"><div class="collar"></div></div></div>
+   <div class="product-art"><span class="pill">Nouveau</span><img class="product-photo" src="images/zip-under-armour-violet.png" alt="Pull Under Armour violet à demi-zip sur fond blanc"></div>
    <div class="cardbody"><h3>Zip Under Armour violet</h3><div class="price">40,00 €</div><div class="meta">Taille : S<br>Couleur : Violet<br>Marque : Under Armour</div><button class="add" onclick="addToCart('Zip Under Armour violet',40)">Ajouter au panier</button></div>
   </article>
  </div>
- <p class="note">La représentation du zip est une illustration provisoire, pas la photo réelle de l'article. Les autres produits seront ajoutés quand tu m'auras donné leurs informations.</p>
+ <p class="note">Photo réelle du pull Under Armour violet sur fond blanc. Les autres produits seront ajoutés quand tu m'auras donné leurs informations.</p>
  <section id="apropos" style="margin-top:42px"><h2 class="section-title">À propos de ZEN-SHOP</h2><p style="color:#ccc;max-width:650px;line-height:1.7">ZEN-SHOP est une boutique indépendante de mode masculine. Vêtements, chaussures et accessoires : découvre une sélection pour affirmer ton style.</p></section>
  <section id="contact" style="margin-top:35px"><h2 class="section-title">Contact</h2><p style="color:#ccc">Les coordonnées de contact seront ajoutées avant la mise en ligne.</p></section>
 </main>
