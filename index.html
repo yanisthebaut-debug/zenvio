@@ -21,22 +21,24 @@ nav{display:flex;gap:24px;font-weight:700}nav a:hover{color:#bd85ff}
 .categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:20px 3%}
 .cat{background:#1b1b1b;border:1px solid #292929;border-radius:12px;padding:16px 8px;text-align:center;font-weight:700;font-size:14px}
 main{padding:10px 3% 60px}.section-title{font-size:32px;margin:12px 0 22px}.section-title:after{content:"";display:block;width:120px;height:3px;background:var(--purple);margin-top:7px}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 18px;flex-wrap:wrap}
+.filterbtn{background:#222;border:1px solid #555;color:#fff;border-radius:9px;padding:10px 14px;font-weight:700}
+.filterbtn.active{background:var(--purple);border-color:var(--purple)}
 .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.card{background:#f7f7f7;color:#111;border-radius:12px;overflow:hidden}
-.product-art{height:245px;background:linear-gradient(135deg,#eee,#d8d8dc);display:flex;align-items:center;justify-content:center;position:relative;padding:15px}
-.zip{width:125px;height:205px;background:linear-gradient(90deg,#34106e,#6b35a9,#371071);border-radius:23px 23px 10px 10px;position:relative;box-shadow:inset -13px 0 18px #21084c66,0 12px 22px #0003}
-.zip:before{content:"";position:absolute;left:60px;top:0;height:100%;width:4px;background:#d8d0e7}
-.zip:after{content:"UA";position:absolute;right:16px;top:35px;color:white;font-size:13px;font-weight:900;font-style:italic}
-.zip .collar{position:absolute;top:-3px;left:42px;width:44px;height:34px;background:#35106b;border:3px solid #210743;border-radius:8px 8px 4px 4px}
-.pill{position:absolute;top:12px;left:12px;background:var(--purple);color:white;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.card{background:#f7f7f7;color:#111;border-radius:12px;overflow:hidden;position:relative}
+.product-art{height:245px;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;padding:0}
+.product-art img{width:100%;height:100%;object-fit:contain;display:block}
+.pill{position:absolute;top:12px;left:12px;background:var(--purple);color:white;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700;z-index:1}
+.favorite{position:absolute;right:12px;top:12px;width:39px;height:39px;border:0;border-radius:50%;background:#fff;color:#222;font-size:23px;box-shadow:0 2px 10px #0002;z-index:2}
+.favorite.active{color:#e11d48}
 .cardbody{padding:14px}.card h3{margin:0 0 8px;font-size:18px}.price{font-size:24px;color:#6814b8;font-weight:900;margin:6px 0}.meta{font-size:13px;color:#444;line-height:1.7}.add{width:100%;margin-top:12px;background:#50109b;color:white;border:0;border-radius:9px;padding:12px;font-weight:800}
-.empty{background:#171717;border:1px dashed #555;border-radius:12px;padding:30px;text-align:center;color:#bbb}
+.empty{background:#171717;border:1px dashed #555;border-radius:12px;padding:30px;text-align:center;color:#bbb;grid-column:1/-1}
 footer{padding:30px 4%;border-top:1px solid #333;color:#aaa;text-align:center;font-size:13px}
 .drawer{position:fixed;inset:0;background:#0009;display:none;z-index:10}.drawer.open{display:block}.cartpanel{position:absolute;right:0;top:0;height:100%;width:min(420px,100%);background:#121212;padding:24px;overflow:auto;box-shadow:-10px 0 30px #0008}
 .carthead{display:flex;justify-content:space-between;align-items:center}.close{background:none;color:white;border:0;font-size:28px}.cartline{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid #333}.qty button{background:#333;color:white;border:0;border-radius:5px;padding:5px 9px;margin:0 4px}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:24px 0}
 .note{font-size:12px;color:#aaa;line-height:1.5}
 @media(max-width:850px){header{flex-wrap:wrap}.logo{font-size:30px}nav{order:3;width:100%;justify-content:center;gap:14px;font-size:13px}.search{width:170px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-note{display:none}}
-@media(max-width:480px){.top{gap:10px;font-size:11px}.hero{min-height:260px;padding:35px 7%}.hero h1{font-size:58px}.tag{letter-spacing:3px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr 1fr;gap:10px}.product-art{height:185px}.zip{transform:scale(.8)}.card h3{font-size:15px}.price{font-size:20px}.cardbody{padding:10px}.search{width:100%;order:4}}
+@media(max-width:480px){.top{gap:10px;font-size:11px}.hero{min-height:260px;padding:35px 7%}.hero h1{font-size:58px}.tag{letter-spacing:3px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr 1fr;gap:10px}.product-art{height:185px}.card h3{font-size:15px}.price{font-size:20px}.cardbody{padding:10px}.search{width:100%;order:4}}
 </style>
 </head>
 <body>
@@ -56,9 +58,17 @@ footer{padding:30px 4%;border-top:1px solid #333;color:#aaa;text-align:center;fo
 </section>
 <main id="boutique">
  <h2 class="section-title" id="nouveautes">Nouveautés</h2>
+ <div class="toolbar">
+  <button class="filterbtn active" id="allFilter" onclick="showAll()">Tous les articles</button>
+  <button class="filterbtn" id="favFilter" onclick="showFavorites()">❤️ Mes favoris (<span id="favCount">0</span>)</button>
+ </div>
  <div class="products" id="products">
+  <article class="card" data-name="Bonnet C.P. Company noir">
+   <div class="product-art"><span class="pill">Nouveau</span><button class="favorite" aria-label="Ajouter aux favoris" onclick="toggleFavorite('bonnet-cp')">♡</button><img src="images/bonnet-cp-company-noir.png" alt="Bonnet noir C.P. Company avec lunettes"></div>
+   <div class="cardbody"><h3>Bonnet C.P. Company noir</h3><div class="price">20,00 €</div><div class="meta">Taille : Unique<br>Couleur : Noir<br>Marque : C.P. Company</div><button class="add" onclick="addToCart('Bonnet C.P. Company noir',20)">Ajouter au panier</button></div>
+  </article>
   <article class="card" data-name="Zip Under Armour violet">
-   <div class="product-art" style="background:#fff;padding:0;"><span class="pill">Nouveau</span><img src="images/zip-under-armour-violet.png" alt="Zip Under Armour violet" style="width:100%;height:100%;object-fit:contain;display:block;"></div>
+   <div class="product-art" style="background:#fff"><span class="pill">Nouveau</span><button class="favorite" aria-label="Ajouter aux favoris" onclick="toggleFavorite('zip-ua')">♡</button><img src="zip-under-armour-violet.png" alt="Zip Under Armour violet" style="width:100%;height:100%;object-fit:contain;display:block;"></div>
    <div class="cardbody"><h3>Zip Under Armour violet</h3><div class="price">40,00 €</div><div class="meta">Taille : S<br>Couleur : Violet<br>Marque : Under Armour</div><button class="add" onclick="addToCart('Zip Under Armour violet',40)">Ajouter au panier</button></div>
   </article>
  </div>
@@ -75,13 +85,36 @@ footer{padding:30px 4%;border-top:1px solid #333;color:#aaa;text-align:center;fo
 </div></div>
 <script>
 let cart=[];
+let favorites=JSON.parse(localStorage.getItem('zenShopFavorites')||'[]');
+let favoriteMode=false;
 const euro=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+function updateFavorites(){
+ document.getElementById('favCount').textContent=favorites.length;
+ document.querySelectorAll('.favorite').forEach(b=>{
+  const id=b.getAttribute('onclick').match(/'([^']+)'/)[1];
+  const active=favorites.includes(id);b.classList.toggle('active',active);b.textContent=active?'♥':'♡';b.setAttribute('aria-label',active?'Retirer des favoris':'Ajouter aux favoris');
+ });
+}
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ localStorage.setItem('zenShopFavorites',JSON.stringify(favorites));updateFavorites();
+ if(favoriteMode)applyFilters();
+}
+function showAll(){favoriteMode=false;document.getElementById('allFilter').classList.add('active');document.getElementById('favFilter').classList.remove('active');applyFilters()}
+function showFavorites(){favoriteMode=true;document.getElementById('favFilter').classList.add('active');document.getElementById('allFilter').classList.remove('active');applyFilters()}
+function applyFilters(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.card').forEach(c=>{
+  const id=c.querySelector('.favorite').getAttribute('onclick').match(/'([^']+)'/)[1];
+  c.style.display=(c.dataset.name.toLowerCase().includes(q)&&(!favoriteMode||favorites.includes(id)))?'':'none';
+ });
+}
 function addToCart(name,price){let item=cart.find(x=>x.name===name);if(item)item.qty++;else cart.push({name,price,qty:1});renderCart();openCart()}
 function renderCart(){document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0);let el=document.getElementById('cartitems');if(!cart.length){el.innerHTML='<p style="color:#aaa">Ton panier est vide.</p>'}else{el.innerHTML=cart.map((x,i)=>`<div class="cartline"><div><b>${x.name}</b><br><span style="color:#aaa">${euro(x.price)} × ${x.qty}</span></div><div class="qty"><button onclick="changeQty(${i},-1)">−</button>${x.qty}<button onclick="changeQty(${i},1)">+</button></div></div>`).join('')}document.getElementById('total').textContent=euro(cart.reduce((s,x)=>s+x.price*x.qty,0))}
 function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart()}
 function openCart(){document.getElementById('drawer').classList.add('open')}
 function closeCart(){document.getElementById('drawer').classList.remove('open')}
-document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.toLowerCase().includes(q)?'':'none')});
-renderCart();
+document.getElementById('search').addEventListener('input',applyFilters);
+renderCart();updateFavorites();applyFilters();
 </script>
 </body></html>
